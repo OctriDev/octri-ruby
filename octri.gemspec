@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |s|
   s.name = "octri"
-  s.version = "1.2.0"
+  s.version = "1.3.0"
   s.summary = "Server-side error monitoring for Ruby backends (Rack / Rails)."
   s.description = "Reports backend errors to your Octri monitoring project and links them to " \
                   "client SDK errors via W3C trace context; times requests and sub-spans into " \
@@ -12,7 +12,7 @@ Gem::Specification.new do |s|
   s.homepage = "https://octri.dev"
   s.metadata = {
     "homepage_uri" => "https://octri.dev",
-    "documentation_uri" => "https://docs.octri.dev/docs",
+    "documentation_uri" => "https://octri.dev/developers",
     "bug_tracker_uri" => "https://octri.dev/support",
     "source_code_uri" => "https://github.com/octridev/octri-ruby"
   }

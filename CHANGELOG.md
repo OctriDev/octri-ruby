@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0
+
+- `capture_error` takes `request_id`, and `request_id_from_header` reads one. `Octri::Rack` sends the incoming `X-Request-Id` with every exception it reports.
+
+## 1.2.1
+
+- Clarify README guidance for project-level Monitoring enablement, application-side
+  reporting consent, and `user.email` redaction. No runtime or API changes.
+
 ## 1.2.0
 
 - Direct identifiers are now redacted by key, the same way credentials are:

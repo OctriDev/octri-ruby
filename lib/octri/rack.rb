@@ -28,7 +28,8 @@ module Octri
         status = result[0]
         result
       rescue Exception => e # rubocop:disable Lint/RescueException
-        Octri.capture_error(e, trace: trace, method: method, path: path, status_code: 500)
+        Octri.capture_error(e, trace: trace, method: method, path: path, status_code: 500,
+                               request_id: Octri.request_id_from_header(env["HTTP_X_REQUEST_ID"]))
         raise
       ensure
         Octri.reset_current_span(prev)

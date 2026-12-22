@@ -226,7 +226,16 @@ module Octri
       nil
     end
 
-    def capture_error(exception, trace: nil, method: nil, path: nil, status_code: nil, level: "error")
+    # The request id a load balancer, gateway or your own code put on the
+    # request, from X-Request-Id. Pass it to capture_error as request_id so the
+    # error can be found by the id the caller was given. nil when absent.
+    def request_id_from_header(value)
+      id = value.to_s.strip
+      id.empty? ? nil : id[0, 200]
+    end
+
+    def capture_error(exception, trace: nil, method: nil, path: nil, status_code: nil,
+                      request_id: nil, level: "error")
       return if @config.nil?
 
       tr = trace || trace_from_current
@@ -249,6 +258,7 @@ module Octri
       payload[:method] = method if method
       payload[:path] = path if path
       payload[:statusCode] = status_code if status_code
+      payload[:requestId] = request_id if request_id
       post_json("/ingest", payload, idempotency_key: event_id)
     rescue StandardError
       # Invalid exception-like objects must not affect the host application.
